@@ -10,14 +10,14 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             padding: 20px;
         }
-        
+
         .container {
             max-width: 700px;
             margin: 0 auto;
@@ -26,23 +26,23 @@
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             padding: 40px;
         }
-        
+
         header {
             text-align: center;
             margin-bottom: 40px;
         }
-        
+
         h1 {
             color: #333;
             font-size: 2.5em;
             margin-bottom: 10px;
         }
-        
+
         .subtitle {
             color: #666;
             font-size: 1.1em;
         }
-        
+
         .form-section {
             background: #f8f9fa;
             padding: 25px;
@@ -50,20 +50,20 @@
             margin-bottom: 30px;
             border-left: 5px solid #667eea;
         }
-        
+
         .form-section h2 {
             color: #333;
             font-size: 1.3em;
             margin-bottom: 20px;
         }
-        
+
         .input-group {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
             margin-bottom: 15px;
         }
-        
+
         input {
             flex: 1;
             min-width: 150px;
@@ -73,17 +73,17 @@
             font-size: 1em;
             transition: border-color 0.3s;
         }
-        
+
         input:focus {
             outline: none;
             border-color: #667eea;
         }
-        
+
         .btn-group {
             display: flex;
             gap: 10px;
         }
-        
+
         button {
             padding: 12px 20px;
             border: none;
@@ -94,38 +94,38 @@
             transition: all 0.3s;
             flex: 1;
         }
-        
+
         .btn-add {
             background: #667eea;
             color: white;
         }
-        
+
         .btn-add:hover {
             background: #5568d3;
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
-        
+
         .btn-edit {
             background: #48bb78;
             color: white;
             flex: 0 1 auto;
         }
-        
+
         .btn-edit:hover {
             background: #38a169;
         }
-        
+
         .btn-delete {
             background: #f56565;
             color: white;
             flex: 0 1 auto;
         }
-        
+
         .btn-delete:hover {
             background: #e53e3e;
         }
-        
+
         .message {
             padding: 15px;
             border-radius: 8px;
@@ -134,46 +134,47 @@
             display: none;
             animation: slideIn 0.3s ease-out;
         }
-        
+
         @keyframes slideIn {
             from {
                 opacity: 0;
                 transform: translateY(-10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
-        
+
         .message.success {
             background: #c6f6d5;
             color: #22543d;
             border-left: 4px solid #48bb78;
             display: block;
         }
-        
+
         .message.error {
             background: #fed7d7;
             color: #742a2a;
             border-left: 4px solid #f56565;
             display: block;
         }
-        
+
         .user-list {
             margin-top: 30px;
         }
-        
+
         .user-list h2 {
             color: #333;
             margin-bottom: 20px;
             font-size: 1.3em;
         }
-        
+
         ul {
             list-style: none;
         }
-        
+
         li {
             background: white;
             padding: 15px;
@@ -186,60 +187,61 @@
             transition: all 0.3s;
             animation: fadeIn 0.3s ease-out;
         }
-        
+
         @keyframes fadeIn {
             from {
                 opacity: 0;
             }
+
             to {
                 opacity: 1;
             }
         }
-        
+
         li:hover {
             border-color: #667eea;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
-        
+
         .user-info {
             color: #333;
             font-weight: 500;
         }
-        
+
         .user-name {
             font-size: 1.1em;
             color: #667eea;
             font-weight: 600;
         }
-        
+
         .user-age {
             color: #666;
             font-size: 0.9em;
             margin-top: 5px;
         }
-        
+
         .actions {
             display: flex;
             gap: 10px;
         }
-        
+
         .empty-state {
             text-align: center;
             padding: 40px 20px;
             color: #999;
         }
-        
+
         .empty-state-icon {
             font-size: 3em;
             margin-bottom: 10px;
         }
-        
+
         .loading {
             text-align: center;
             padding: 20px;
             color: #666;
         }
-        
+
         .spinner {
             border: 3px solid #f3f3f3;
             border-top: 3px solid #667eea;
@@ -249,7 +251,14 @@
             animation: spin 1s linear infinite;
             margin: 0 auto 10px;
         }
-        
+
+        .config-note {
+            margin-top: 18px;
+            color: #666;
+            font-size: 0.95em;
+            text-align: center;
+        }
+
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
@@ -260,25 +269,26 @@
 
 <div class="container">
     <header>
-        <h1>📋 Manajemen User</h1>
-        <p class="subtitle">Tambah, ubah, atau hapus data user dengan mudah</p>
+        <h1>Manajemen User</h1>
+        <p class="subtitle">Tambah, ubah, atau hapus data user langsung dari Firestore</p>
     </header>
-    
+
     <div id="message" class="message"></div>
-    
+
     <div class="form-section">
-        <h2>➕ Tambah User Baru</h2>
+        <h2>Tambah User Baru</h2>
         <div class="input-group">
             <input type="text" id="nama" placeholder="Nama lengkap">
             <input type="number" id="umur" placeholder="Umur" min="1" max="150">
         </div>
         <div class="btn-group">
-            <button class="btn-add" onclick="tambahUser()">Tambah User</button>
+            <button id="add-user-button" class="btn-add">Tambah User</button>
         </div>
+        <p class="config-note">Isi file <code>firebase-config.js</code> sebelum deploy ke Netlify.</p>
     </div>
-    
+
     <div class="user-list">
-        <h2>👥 Daftar User</h2>
+        <h2>Daftar User</h2>
         <div id="loading" class="loading" style="display: none;">
             <div class="spinner"></div>
             Memuat data...
@@ -287,159 +297,261 @@
     </div>
 </div>
 
-<script>
-const API = "http://127.0.0.1:5000/users"
+<script src="firebase-config.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js"
+import {
+    addDoc,
+    collection,
+    deleteDoc,
+    doc,
+    getDocs,
+    getFirestore,
+    serverTimestamp,
+    updateDoc
+} from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js"
 
-function showMessage(msg, type = "success") {
-    const div = document.getElementById("message")
-    div.innerHTML = msg
-    div.className = "message " + type
-    
+const firebaseConfig = window.FIREBASE_CONFIG || {}
+const collectionName = window.FIREBASE_COLLECTION || "users"
+
+const hasFirebaseConfig = Boolean(
+    firebaseConfig.apiKey &&
+    firebaseConfig.authDomain &&
+    firebaseConfig.projectId &&
+    firebaseConfig.appId
+)
+
+const messageEl = document.getElementById("message")
+const loadingEl = document.getElementById("loading")
+const listEl = document.getElementById("list")
+const namaEl = document.getElementById("nama")
+const umurEl = document.getElementById("umur")
+const addUserButton = document.getElementById("add-user-button")
+
+let usersCollection = null
+
+if (hasFirebaseConfig) {
+    const app = initializeApp(firebaseConfig)
+    const db = getFirestore(app)
+    usersCollection = collection(db, collectionName)
+}
+
+function showMessage(message, type = "success") {
+    messageEl.textContent = message
+    messageEl.className = "message " + type
+
     if (type === "success") {
-        setTimeout(() => { div.className = "message" }, 3000)
+        setTimeout(() => {
+            messageEl.className = "message"
+        }, 3000)
     }
 }
 
 function showLoading(show = true) {
-    document.getElementById("loading").style.display = show ? "block" : "none"
+    loadingEl.style.display = show ? "block" : "none"
 }
 
-function loadUsers() {
-    showLoading(true)
-    
-    fetch(API)
-        .then(res => {
-            if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
-            return res.json()
+function renderEmptyState(message) {
+    listEl.innerHTML = `
+        <div class="empty-state">
+            <div class="empty-state-icon">...</div>
+            <p>${message}</p>
+        </div>
+    `
+}
+
+function normalizeUsers(snapshot) {
+    return snapshot.docs
+        .map((snapshotDoc) => {
+            const data = snapshotDoc.data()
+            return {
+                id: snapshotDoc.id,
+                nama: data.nama || "",
+                umur: data.umur || "",
+                createdAt: data.createdAt || null
+            }
         })
-        .then(data => {
-            const list = document.getElementById("list")
-            list.innerHTML = ""
-            
-            if (!Array.isArray(data) || data.length === 0) {
-                list.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-state-icon">📭</div>
-                        <p>Belum ada user. Tambahkan user baru untuk memulai!</p>
-                    </div>
-                `
-                showLoading(false)
-                return
+        .sort((left, right) => {
+            const leftSeconds = left.createdAt?.seconds || 0
+            const rightSeconds = right.createdAt?.seconds || 0
+
+            if (leftSeconds !== rightSeconds) {
+                return leftSeconds - rightSeconds
             }
 
-            data.forEach(user => {
-                const li = document.createElement("li")
-                li.innerHTML = `
-                    <div class="user-info">
-                        <div class="user-name">${escapeHtml(user.nama)}</div>
-                        <div class="user-age">Umur: ${user.umur} tahun</div>
-                    </div>
-                    <div class="actions">
-                        <button class="btn-edit" onclick="editUser(${user.id}, '${escapeHtml(user.nama)}', ${user.umur})">Edit</button>
-                        <button class="btn-delete" onclick="hapusUser(${user.id})">Hapus</button>
-                    </div>
-                `
-                list.appendChild(li)
-            })
-            
-            showLoading(false)
-        })
-        .catch(err => {
-            showMessage("❌ Error memuat data: " + err.message, "error")
-            showLoading(false)
+            return left.nama.localeCompare(right.nama, "id")
         })
 }
 
-function escapeHtml(text) {
-    const div = document.createElement('div')
-    div.textContent = text
-    return div.innerHTML
+function createUserItem(user) {
+    const li = document.createElement("li")
+
+    const info = document.createElement("div")
+    info.className = "user-info"
+
+    const name = document.createElement("div")
+    name.className = "user-name"
+    name.textContent = user.nama
+
+    const age = document.createElement("div")
+    age.className = "user-age"
+    age.textContent = `Umur: ${user.umur} tahun`
+
+    info.appendChild(name)
+    info.appendChild(age)
+
+    const actions = document.createElement("div")
+    actions.className = "actions"
+
+    const editButton = document.createElement("button")
+    editButton.className = "btn-edit"
+    editButton.textContent = "Edit"
+    editButton.addEventListener("click", () => editUser(user))
+
+    const deleteButton = document.createElement("button")
+    deleteButton.className = "btn-delete"
+    deleteButton.textContent = "Hapus"
+    deleteButton.addEventListener("click", () => hapusUser(user.id))
+
+    actions.appendChild(editButton)
+    actions.appendChild(deleteButton)
+
+    li.appendChild(info)
+    li.appendChild(actions)
+
+    return li
 }
 
-function tambahUser() {
-    const nama = document.getElementById("nama").value.trim()
-    const umur = parseInt(document.getElementById("umur").value)
+async function loadUsers() {
+    if (!usersCollection) {
+        renderEmptyState("Isi konfigurasi Firebase dulu di file firebase-config.js.")
+        showMessage("Konfigurasi Firebase belum diisi.", "error")
+        return
+    }
 
+    showLoading(true)
+
+    try {
+        const snapshot = await getDocs(usersCollection)
+        const users = normalizeUsers(snapshot)
+        listEl.innerHTML = ""
+
+        if (users.length === 0) {
+            renderEmptyState("Belum ada user. Tambahkan user baru untuk memulai!")
+            return
+        }
+
+        users.forEach((user) => {
+            listEl.appendChild(createUserItem(user))
+        })
+    } catch (error) {
+        showMessage("Error memuat data: " + error.message, "error")
+    } finally {
+        showLoading(false)
+    }
+}
+
+function validateForm(nama, umur) {
     if (!nama) {
-        showMessage("❌ Nama wajib diisi!", "error")
-        return
+        showMessage("Nama wajib diisi!", "error")
+        return false
     }
 
-    if (!umur || isNaN(umur) || umur < 1 || umur > 150) {
-        showMessage("❌ Umur harus angka antara 1-150!", "error")
-        return
+    if (!umur || Number.isNaN(umur) || umur < 1 || umur > 150) {
+        showMessage("Umur harus angka antara 1-150!", "error")
+        return false
     }
 
-    fetch(API, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({nama, umur})
-    })
-    .then(res => {
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
-        return res.json()
-    })
-    .then(data => {
-        showMessage("✅ " + data.message, "success")
-        document.getElementById("nama").value = ""
-        document.getElementById("umur").value = ""
-        loadUsers()
-    })
-    .catch(err => showMessage("❌ Error: " + err.message, "error"))
+    return true
 }
 
-function editUser(id, nama, umur) {
-    const newNama = prompt("Nama baru:", nama)
-    if (newNama === null) return
-
-    const newUmur = prompt("Umur baru:", umur)
-    if (newUmur === null) return
-
-    if (!newNama.trim()) {
-        showMessage("❌ Nama tidak boleh kosong!", "error")
+async function tambahUser() {
+    if (!usersCollection) {
+        showMessage("Konfigurasi Firebase belum diisi.", "error")
         return
     }
 
-    const umurNum = parseInt(newUmur)
-    if (!umurNum || isNaN(umurNum) || umurNum < 1 || umurNum > 150) {
-        showMessage("❌ Umur harus angka antara 1-150!", "error")
+    const nama = namaEl.value.trim()
+    const umur = parseInt(umurEl.value, 10)
+
+    if (!validateForm(nama, umur)) {
         return
     }
 
-    fetch(`${API}/${id}`, {
-        method: "PUT",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({nama: newNama.trim(), umur: umurNum})
-    })
-    .then(res => {
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
-        return res.json()
-    })
-    .then(data => {
-        showMessage("✅ " + data.message, "success")
-        loadUsers()
-    })
-    .catch(err => showMessage("❌ Error: " + err.message, "error"))
+    try {
+        await addDoc(usersCollection, {
+            nama,
+            umur,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+        })
+
+        showMessage("User ditambahkan.", "success")
+        namaEl.value = ""
+        umurEl.value = ""
+        await loadUsers()
+    } catch (error) {
+        showMessage("Error: " + error.message, "error")
+    }
 }
 
-function hapusUser(id) {
-    if (!confirm("Apakah Anda yakin ingin menghapus user ini?")) return
+async function editUser(user) {
+    if (!usersCollection) {
+        showMessage("Konfigurasi Firebase belum diisi.", "error")
+        return
+    }
 
-    fetch(`${API}/${id}`, {
-        method: "DELETE"
-    })
-    .then(res => {
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
-        return res.json()
-    })
-    .then(data => {
-        showMessage("✅ " + data.message, "success")
-        loadUsers()
-    })
-    .catch(err => showMessage("❌ Error: " + err.message, "error"))
+    const newNama = prompt("Nama baru:", user.nama)
+    if (newNama === null) {
+        return
+    }
+
+    const newUmur = prompt("Umur baru:", user.umur)
+    if (newUmur === null) {
+        return
+    }
+
+    const cleanNama = newNama.trim()
+    const umurNum = parseInt(newUmur, 10)
+
+    if (!validateForm(cleanNama, umurNum)) {
+        return
+    }
+
+    try {
+        await updateDoc(doc(usersCollection, user.id), {
+            nama: cleanNama,
+            umur: umurNum,
+            updatedAt: serverTimestamp()
+        })
+
+        showMessage("User diupdate.", "success")
+        await loadUsers()
+    } catch (error) {
+        showMessage("Error: " + error.message, "error")
+    }
 }
 
-// Load data saat halaman pertama kali dibuka
+async function hapusUser(userId) {
+    if (!usersCollection) {
+        showMessage("Konfigurasi Firebase belum diisi.", "error")
+        return
+    }
+
+    if (!confirm("Apakah Anda yakin ingin menghapus user ini?")) {
+        return
+    }
+
+    try {
+        await deleteDoc(doc(usersCollection, userId))
+        showMessage("User dihapus.", "success")
+        await loadUsers()
+    } catch (error) {
+        showMessage("Error: " + error.message, "error")
+    }
+}
+
+addUserButton.addEventListener("click", tambahUser)
 loadUsers()
 </script>
 

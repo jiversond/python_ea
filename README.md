@@ -1,152 +1,122 @@
-# User Management API
+# User Management App
 
-Aplikasi User Management berbasis Flask dengan frontend HTML interaktif.
+Aplikasi manajemen user ini sekarang memakai:
+- Frontend statis di Netlify
+- Database Cloud Firestore
+- Firebase JavaScript SDK langsung dari browser
 
-## 🚀 Fitur
+Project ini tidak lagi membutuhkan Flask atau Render untuk alur utama.
 
-- ✅ Tambah user baru
-- ✅ Lihat daftar user
-- ✅ Edit data user
-- ✅ Hapus user
-- ✅ Validasi input
-- ✅ Error handling
+## File Penting
 
-## 📋 Requirement
-
-- Python 3.8+
-- Flask 2.3.3
-- Flask-CORS 4.0.0
-- Gunicorn 21.2.0
-
-## 🛠️ Instalasi (Local)
-
-1. **Clone atau download project**
-```bash
-cd python_ea
-```
-
-2. **Install dependencies**
-```bash
-pip install -r requirements.txt
-```
-
-3. **Jalankan app**
-```bash
-python app.py
-```
-
-4. **Buka browser**
-```
-http://127.0.0.1:5000
-```
-
-## 🌐 Deploy ke Render
-
-### Step 1: Upload ke GitHub
-
-```bash
-# Inisialisasi git
-git init
-
-# Add semua file
-git add .
-
-# Commit
-git commit -m "Initial commit"
-
-# Push ke GitHub (pastikan sudah buat repo di github.com)
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-git branch -M main
-git push -u origin main
-```
-
-### Step 2: Deploy di Render
-
-1. Buka [render.com](https://render.com)
-2. Login dengan GitHub
-3. Klik "New +" → "Web Service"
-4. Pilih repository `python_ea`
-5. Atur settings:
-   - **Name**: `user-management-api`
-   - **Environment**: `Python 3`
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `gunicorn app:app`
-   - **Plan**: Free
-6. Klik "Create Web Service"
-
-### Step 3: Update Frontend URL
-
-Setelah deploy, copy URL dari Render (contoh: `https://user-management-api.onrender.com`)
-
-Edit file `index.html`, ubah:
-```javascript
-// Dari:
-const API = "http://127.0.0.1:5000/users"
-
-// Menjadi:
-const API = "https://user-management-api.onrender.com/users"
-```
-
-### Step 4: Deploy Frontend ke Netlify (Optional)
-
-1. Buka [netlify.com](https://netlify.com)
-2. Drag-and-drop folder `python_ea` ke Netlify
-3. Deploy instant! 🎉
-
-## 📁 Struktur File
-
-```
+```text
 python_ea/
-├── app.py              # Main Flask app
-├── index.html          # Frontend
-├── data.json          # Database (file-based)
-├── requirements.txt   # Dependencies
-├── render.yaml        # Render config
-├── .gitignore         # Git ignore
-└── README.md          # This file
+|-- index.html
+|-- firebase-config.js
+|-- firestore.rules
+|-- netlify.toml
+`-- README.md
 ```
 
-## 🔧 Environment Variables
+## Setup Firebase
 
-Untuk production, bisa tambahkan `.env`:
+1. Buka Firebase Console
+2. Buat project baru atau pakai project yang sudah ada
+3. Masuk ke `Build` -> `Firestore Database`
+4. Klik `Create database`
+5. Pilih region database
+6. Masuk ke `Project settings` -> `General`
+7. Di bagian `Your apps`, buat `Web app`
+8. Copy konfigurasi Firebase Web
+
+Lalu isi file `firebase-config.js`:
+
+```js
+window.FIREBASE_CONFIG = {
+  apiKey: "ISI_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "ISI_MESSAGING_SENDER_ID",
+  appId: "ISI_APP_ID"
+}
+
+window.FIREBASE_COLLECTION = "users"
 ```
-FLASK_ENV=production
+
+## Firestore Rules
+
+Untuk testing awal, file `firestore.rules` sudah disiapkan untuk collection `users`.
+
+Isi sekarang:
+
+```txt
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+  }
+}
 ```
 
-## 📞 API Endpoints
+Cara pasang rules:
+1. Buka `Firestore Database`
+2. Masuk ke tab `Rules`
+3. Paste isi dari `firestore.rules`
+4. Publish
 
-| Method | Endpoint | Deskripsi |
-|--------|----------|-----------|
-| GET | `/users` | Ambil semua user |
-| POST | `/users` | Tambah user baru |
-| PUT | `/users/<id>` | Update user |
-| DELETE | `/users/<id>` | Hapus user |
-| GET | `/health` | Status check |
+Catatan:
+- Rule di atas cocok untuk demo dan testing
+- Untuk production sebaiknya nanti dibatasi dengan Firebase Auth
 
-## 🚨 Troubleshooting
+## Jalankan Local
 
-### Error: "ModuleNotFoundError"
+Karena sekarang frontend memakai module browser, jalankan dengan static server, jangan langsung double click file HTML.
+
+Contoh:
+
 ```bash
-pip install -r requirements.txt
+python -m http.server 5500
 ```
 
-### Port sudah dipakai
-```bash
-# Ubah port di app.py atau jalankan:
-python app.py
+Lalu buka:
+
+```text
+http://127.0.0.1:5500
 ```
 
-### CORS Error
-Sudah dikonfigurasi di `app.py` dengan `CORS(app)`
+## Deploy ke Netlify
 
-## 📝 License
+1. Push project ke GitHub
+2. Login ke Netlify
+3. Klik `Add new site` -> `Import an existing project`
+4. Pilih repository GitHub kamu
+5. Build command kosongkan
+6. Publish directory isi `.`
+7. Deploy
 
-Free to use & modify
+File `netlify.toml` sudah disiapkan untuk static hosting.
 
-## 👨‍💻 Author
+## Cara Kerja Data
 
-Created by Abraham J.B
+- Tambah user: simpan dokumen baru ke Firestore
+- Edit user: update dokumen Firestore
+- Hapus user: delete dokumen Firestore
+- List user: baca collection `users`
 
----
+Setiap dokumen user disimpan seperti ini:
 
-**Selamat coding!** 🚀
+```json
+{
+  "nama": "Abraham",
+  "umur": 22
+}
+```
+
+## Catatan
+
+- `firebase-config.js` berisi config web app, ini bukan service account admin
+- Service account JSON yang kamu punya untuk backend Flask tidak dipakai pada versi frontend-only ini
+- File Python lama masih ada di project, tapi tidak dipakai untuk deployment Netlify + Firestore

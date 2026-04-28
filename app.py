@@ -3,6 +3,8 @@ from flask_cors import CORS
 import json
 import os
 from dotenv import load_dotenv
+import firebase_admin
+from firebase_admin import credentials, firestore
 
 load_dotenv()
 
@@ -10,9 +12,63 @@ app = Flask(__name__)
 CORS(app)
 
 DATA_FILE = 'data.json'
+FIREBASE_COLLECTION = os.environ.get('FIREBASE_COLLECTION', 'users')
+
+
+def init_firestore():
+    service_account_json = os.environ.get('FIREBASE_SERVICE_ACCOUNT_JSON')
+    project_id = os.environ.get('FIREBASE_PROJECT_ID')
+    private_key = os.environ.get('FIREBASE_PRIVATE_KEY')
+    client_email = os.environ.get('FIREBASE_CLIENT_EMAIL')
+
+    if not service_account_json and not (project_id and private_key and client_email):
+        return None
+
+    try:
+        if service_account_json:
+            cert_data = json.loads(service_account_json)
+        else:
+            cert_data = {
+                "type": "service_account",
+                "project_id": project_id,
+                "private_key": private_key.replace('\\n', '\n'),
+                "client_email": client_email,
+                "token_uri": os.environ.get(
+                    'FIREBASE_TOKEN_URI',
+                    'https://oauth2.googleapis.com/token'
+                )
+            }
+
+        if not firebase_admin._apps:
+            firebase_admin.initialize_app(credentials.Certificate(cert_data))
+
+        return firestore.client()
+    except Exception as exc:
+        app.logger.warning("Firebase tidak aktif, fallback ke data.json: %s", exc)
+        return None
+
+
+db = init_firestore()
+
+
+def is_firestore_enabled():
+    return db is not None
+
+
+def get_users_collection():
+    return db.collection(FIREBASE_COLLECTION)
 
 # ambil data dari file
 def load_data():
+    if is_firestore_enabled():
+        docs = get_users_collection().stream()
+        users = []
+        for doc in docs:
+            item = doc.to_dict()
+            item['id'] = int(doc.id)
+            users.append(item)
+        return sorted(users, key=lambda user: user['id'])
+
     try:
         with open(DATA_FILE, 'r') as file:
             return json.load(file)
@@ -23,6 +79,22 @@ def load_data():
 
 # simpan data ke file
 def save_data(data):
+    if is_firestore_enabled():
+        collection = get_users_collection()
+        existing_docs = {int(doc.id) for doc in collection.stream()}
+        incoming_ids = {int(user['id']) for user in data}
+
+        for user in data:
+            payload = {
+                "nama": user['nama'],
+                "umur": user['umur']
+            }
+            collection.document(str(user['id'])).set(payload)
+
+        for deleted_id in existing_docs - incoming_ids:
+            collection.document(str(deleted_id)).delete()
+        return
+
     with open(DATA_FILE, 'w') as file:
         json.dump(data, file, indent=2)
 
@@ -120,7 +192,8 @@ def update_user(user_id):
 # Status check endpoint
 @app.route('/health', methods=['GET'])
 def health():
-    return jsonify({"status": "OK"}), 200
+    storage = "firestore" if is_firestore_enabled() else "json"
+    return jsonify({"status": "OK", "storage": storage}), 200
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
