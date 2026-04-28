@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen User</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .form-section h2 {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        
+        input {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        .btn-add {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-add:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-edit {
+            background: #48bb78;
+            color: white;
+            flex: 0 1 auto;
+        }
+        
+        .btn-edit:hover {
+            background: #38a169;
+        }
+        
+        .btn-delete {
+            background: #f56565;
+            color: white;
+            flex: 0 1 auto;
+        }
+        
+        .btn-delete:hover {
+            background: #e53e3e;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .message.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border-left: 4px solid #48bb78;
+            display: block;
+        }
+        
+        .message.error {
+            background: #fed7d7;
+            color: #742a2a;
+            border-left: 4px solid #f56565;
+            display: block;
+        }
+        
+        .user-list {
+            margin-top: 30px;
+        }
+        
+        .user-list h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        li {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 2px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        li:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .user-info {
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .user-name {
+            font-size: 1.1em;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .user-age {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .empty-state-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📋 Manajemen User</h1>
+        <p class="subtitle">Tambah, ubah, atau hapus data user dengan mudah</p>
+    </header>
+    
+    <div id="message" class="message"></div>
+    
+    <div class="form-section">
+        <h2>➕ Tambah User Baru</h2>
+        <div class="input-group">
+            <input type="text" id="nama" placeholder="Nama lengkap">
+            <input type="number" id="umur" placeholder="Umur" min="1" max="150">
+        </div>
+        <div class="btn-group">
+            <button class="btn-add" onclick="tambahUser()">Tambah User</button>
+        </div>
+    </div>
+    
+    <div class="user-list">
+        <h2>👥 Daftar User</h2>
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            Memuat data...
+        </div>
+        <ul id="list"></ul>
+    </div>
+</div>
+
+<script>
+const API = "http://127.0.0.1:5000/users"
+
+function showMessage(msg, type = "success") {
+    const div = document.getElementById("message")
+    div.innerHTML = msg
+    div.className = "message " + type
+    
+    if (type === "success") {
+        setTimeout(() => { div.className = "message" }, 3000)
+    }
+}
+
+function showLoading(show = true) {
+    document.getElementById("loading").style.display = show ? "block" : "none"
+}
+
+function loadUsers() {
+    showLoading(true)
+    
+    fetch(API)
+        .then(res => {
+            if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
+            return res.json()
+        })
+        .then(data => {
+            const list = document.getElementById("list")
+            list.innerHTML = ""
+            
+            if (!Array.isArray(data) || data.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <p>Belum ada user. Tambahkan user baru untuk memulai!</p>
+                    </div>
+                `
+                showLoading(false)
+                return
+            }
+
+            data.forEach(user => {
+                const li = document.createElement("li")
+                li.innerHTML = `
+                    <div class="user-info">
+                        <div class="user-name">${escapeHtml(user.nama)}</div>
+                        <div class="user-age">Umur: ${user.umur} tahun</div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn-edit" onclick="editUser(${user.id}, '${escapeHtml(user.nama)}', ${user.umur})">Edit</button>
+                        <button class="btn-delete" onclick="hapusUser(${user.id})">Hapus</button>
+                    </div>
+                `
+                list.appendChild(li)
+            })
+            
+            showLoading(false)
+        })
+        .catch(err => {
+            showMessage("❌ Error memuat data: " + err.message, "error")
+            showLoading(false)
+        })
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div')
+    div.textContent = text
+    return div.innerHTML
+}
+
+function tambahUser() {
+    const nama = document.getElementById("nama").value.trim()
+    const umur = parseInt(document.getElementById("umur").value)
+
+    if (!nama) {
+        showMessage("❌ Nama wajib diisi!", "error")
+        return
+    }
+
+    if (!umur || isNaN(umur) || umur < 1 || umur > 150) {
+        showMessage("❌ Umur harus angka antara 1-150!", "error")
+        return
+    }
+
+    fetch(API, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({nama, umur})
+    })
+    .then(res => {
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
+        return res.json()
+    })
+    .then(data => {
+        showMessage("✅ " + data.message, "success")
+        document.getElementById("nama").value = ""
+        document.getElementById("umur").value = ""
+        loadUsers()
+    })
+    .catch(err => showMessage("❌ Error: " + err.message, "error"))
+}
+
+function editUser(id, nama, umur) {
+    const newNama = prompt("Nama baru:", nama)
+    if (newNama === null) return
+
+    const newUmur = prompt("Umur baru:", umur)
+    if (newUmur === null) return
+
+    if (!newNama.trim()) {
+        showMessage("❌ Nama tidak boleh kosong!", "error")
+        return
+    }
+
+    const umurNum = parseInt(newUmur)
+    if (!umurNum || isNaN(umurNum) || umurNum < 1 || umurNum > 150) {
+        showMessage("❌ Umur harus angka antara 1-150!", "error")
+        return
+    }
+
+    fetch(`${API}/${id}`, {
+        method: "PUT",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({nama: newNama.trim(), umur: umurNum})
+    })
+    .then(res => {
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
+        return res.json()
+    })
+    .then(data => {
+        showMessage("✅ " + data.message, "success")
+        loadUsers()
+    })
+    .catch(err => showMessage("❌ Error: " + err.message, "error"))
+}
+
+function hapusUser(id) {
+    if (!confirm("Apakah Anda yakin ingin menghapus user ini?")) return
+
+    fetch(`${API}/${id}`, {
+        method: "DELETE"
+    })
+    .then(res => {
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
+        return res.json()
+    })
+    .then(data => {
+        showMessage("✅ " + data.message, "success")
+        loadUsers()
+    })
+    .catch(err => showMessage("❌ Error: " + err.message, "error"))
+}
+
+// Load data saat halaman pertama kali dibuka
+loadUsers()
+</script>
+
+</body>
+</html>
