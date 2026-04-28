@@ -46,7 +46,7 @@ window.FIREBASE_COLLECTION = "users"
 
 ## Firestore Rules
 
-Untuk testing awal, file `firestore.rules` sudah disiapkan untuk collection `users`.
+File `firestore.rules` sekarang dibuat lebih aman untuk collection `users`.
 
 Isi sekarang:
 
@@ -55,8 +55,23 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId} {
-      allow read, write: if true;
+      allow read: if true;
+      allow create: if isValidUser(request.resource.data);
+      allow update: if isValidUser(request.resource.data);
+      allow delete: if true;
     }
+  }
+
+  function isValidUser(data) {
+    return data.keys().hasOnly(['nama', 'umur', 'createdAt', 'updatedAt']) &&
+      data.nama is string &&
+      data.nama.size() >= 1 &&
+      data.nama.size() <= 100 &&
+      data.umur is int &&
+      data.umur >= 1 &&
+      data.umur <= 150 &&
+      (!('createdAt' in data) || data.createdAt is timestamp) &&
+      (!('updatedAt' in data) || data.updatedAt is timestamp);
   }
 }
 ```
@@ -68,8 +83,9 @@ Cara pasang rules:
 4. Publish
 
 Catatan:
-- Rule di atas cocok untuk demo dan testing
-- Untuk production sebaiknya nanti dibatasi dengan Firebase Auth
+- Rule ini sudah membatasi bentuk data dan validasi field
+- User tidak bisa mengirim field sembarang di luar `nama`, `umur`, `createdAt`, dan `updatedAt`
+- Untuk production yang lebih kuat tetap disarankan menambah Firebase Auth
 
 ## Jalankan Local
 
